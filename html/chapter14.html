@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>Appendix B：Prompt 模板库与工程指南 (Zero-shot / Few-shot / Tool-call)</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">把音频变成视觉：从频谱图到“可编辑的声音”——教程目录（index.md）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 1：从音频到图像：频谱图 / 梅尔谱的“表示论”与可逆性</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 2：跨模态对应关系——把视觉任务映射到音频任务的统一坐标系</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 3：传统视觉处理任务 → 传统音频处理任务（可落地算法映射）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 4：生成式视觉模型在频谱上的用法：Diffusion / GAN / VAE / AR</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 5：Vision-LLM / 多模态模型：把频谱图当图片做理解与推理</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 6：Few-shot Prompt Engineering：从“示例”获得可控音频编辑能力</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 7：可控编辑范式：Mask、对齐与局部重写 (Inpainting & Editing)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 8：RAG 与 Tool-call Agent：把 DAW 当 Photoshop，把工具链变成“可编排的动作”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 9: 预训练与对齐：图文混 Pretrain 给音频 Pretrain 的启发</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 10：评估与指标：把图像指标迁移到音频要注意什么</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 11：工程落地：从 Demo 到产品（实时、隐私、交互、可复现）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 12: 案例库与练习：把对应关系变成手感</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Appendix A：频谱图与梅尔谱“配方手册” (Chapter 13)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Appendix B：Prompt 模板库与工程指南 (Zero-shot / Few-shot / Tool-call)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Appendix C：工具清单与工作流积木 (Tool Checklist & Workflow Blocks)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Appendix D：术语表与常见伪影速查 (Glossary & Artifacts Cheat Sheet)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="appendix-bprompt-zero-shot-few-shot-tool-call">Appendix B：Prompt 模板库与工程指南 (Zero-shot / Few-shot / Tool-call)</h1>
+<p><strong>文件名</strong>：<code>chapter14.md</code></p>
+<h2 id="1">1. 引言：构建“视听通感”的桥梁</h2>
+<p>在“把音频当图像处理”的范式中，Prompt Engineering 的核心挑战在于<strong>模态翻译</strong>。模型“看”到的是频谱图（Spectrogram），而用户“听”到的是声音。因此，优秀的 Prompt 必须充当翻译官，将用户的听觉意图（“太闷了”、“有回声”）转化为视觉特征（“高频能量缺失”、“时间轴上的拖尾模糊”）。</p>
+<p>本附录旨在提供一套工业级的 Prompt 构建指南，分为三个层次：</p>
+<ol>
+<li><strong>语义层（Semantic）</strong>：描述声音的内容与情感。</li>
+<li><strong>视觉层（Visual/Spectrogram）</strong>：描述频谱图的纹理、几何结构与光影。</li>
+<li><strong>参数层（Parametric）</strong>：描述 DSP 工具的具体参数。</li>
+</ol>
+<hr />
+<h2 id="2-visual-audio-dictionary">2. 核心预备知识：视听通感词典 (Visual-Audio Dictionary)</h2>
+<p>在编写 Prompt 之前，必须掌握这套映射关系。将这些术语嵌入到你的 System Prompt 中，能显著提高模型的理解力。</p>
+<p>| 听觉描述 (Auditory) | 视觉/频谱描述 (Visual/Spectrogram) | 对应 Prompt 关键词 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">听觉描述 (Auditory)</th>
+<th style="text-align: left;">视觉/频谱描述 (Visual/Spectrogram)</th>
+<th style="text-align: left;">对应 Prompt 关键词</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>响亮 / 大声 (Loud)</strong></td>
+<td style="text-align: left;"><strong>亮 / 高强度 (Bright / High Intensity)</strong></td>
+<td style="text-align: left;"><code>high pixel intensity</code>, <code>vibrant colors</code> (in heatmaps)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>安静 / 沉默 (Quiet)</strong></td>
+<td style="text-align: left;"><strong>暗 / 黑色 (Dark / Black / Void)</strong></td>
+<td style="text-align: left;"><code>near-zero amplitude</code>, <code>dark regions</code>, <code>background</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>低沉 / 厚实 (Bass)</strong></td>
+<td style="text-align: left;"><strong>底部亮 (Bottom-heavy)</strong></td>
+<td style="text-align: left;"><code>energy concentrated &lt; 200Hz</code>, <code>bright bottom band</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>明亮 / 刺耳 (Bright)</strong></td>
+<td style="text-align: left;"><strong>顶部亮 (Top-heavy)</strong></td>
+<td style="text-align: left;"><code>energy present &gt; 5kHz</code>, <code>high-frequency detail</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>打击感 / 瞬态 (Punchy)</strong></td>
+<td style="text-align: left;"><strong>垂直锐利线条 (Vertical sharp lines)</strong></td>
+<td style="text-align: left;"><code>sharp vertical transients</code>, <code>clear onset edges</code>, <code>no blurring</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>混响 / 空间感 (Reverb)</strong></td>
+<td style="text-align: left;"><strong>水平拖尾 / 模糊 (Horizontal smear)</strong></td>
+<td style="text-align: left;"><code>horizontal decay tails</code>, <code>time-axis blurring</code>, <code>diffuse texture</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>爆音 / 点击声 (Click)</strong></td>
+<td style="text-align: left;"><strong>贯穿全频的细垂直线 (Vertical line)</strong></td>
+<td style="text-align: left;"><code>thin vertical artifact</code>, <code>full-spectrum spike</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>嗡嗡声 / 电流声 (Hum)</strong></td>
+<td style="text-align: left;"><strong>持续的水平横线 (Horizontal line)</strong></td>
+<td style="text-align: left;"><code>continuous horizontal line</code>, <code>fixed frequency band</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>人声 / 乐器 (Harmonic)</strong></td>
+<td style="text-align: left;"><strong>平行的水平波浪线 (Parallel wavy lines)</strong></td>
+<td style="text-align: left;"><code>stacked harmonics</code>, <code>layered curves</code>, <code>pitch contours</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>白噪声 / 嘶嘶声 (Noise)</strong></td>
+<td style="text-align: left;"><strong>均匀的颗粒感 / 雾状 (Grainy / Foggy)</strong></td>
+<td style="text-align: left;"><code>speckled texture</code>, <code>random noise floor</code>, <code>TV static look</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-zero-shot-templates">3. Zero-shot Templates：直接指令与分析</h2>
+<p>适用于：Vision LLM (GPT-4o, Claude 3.5 Sonnet, Gemini 1.5 Pro) 直接分析频谱图，或指导生成模型。</p>
+<h3 id="31-qa-diagnosis">3.1 频谱图质量诊断与审计 (QA &amp; Diagnosis)</h3>
+<p>让模型充当“质检员”，找出音频中的问题区域。</p>
+<blockquote>
+<p><strong>System Prompt</strong>:
+You are an expert Audio Engineer specializing in spectral analysis. You interpret Log-Mel Spectrograms where the X-axis is Time and the Y-axis is Frequency (0Hz - 22kHz).</p>
+<p><strong>User Prompt Template</strong>:
+<strong>Task</strong>: Diagnostic Analysis of the provided spectrogram.
+<strong>Observation Target</strong>:</p>
+<ol>
+<li><strong>Noise Floor</strong>: Identify if there is a persistent horizontal line (Hum) or scattered grainy texture (Hiss) in the background. If yes, estimate the frequency range.</li>
+<li><strong>Artifacts</strong>: Look for any abrupt, thin vertical lines that span the entire frequency range (Clicks/Pops).</li>
+<li><strong>Frequency Cutoff</strong>: Identify if the visual texture abruptly turns black above a certain frequency (e.g., &gt; 16kHz suggesting MP3 compression).</li>
+</ol>
+<p><strong>Output Format (JSON)</strong>:
+<code>json
+{
+  "issues_detected": ["hum", "click", "low-pass_cutoff"],
+  "hum_frequency_approx": "50Hz - 60Hz",
+  "click_timestamps_relative": ["0.2s", "1.5s"],
+  "bandwidth_limit": "16kHz (indicative of 128kbps compression)",
+  "visual_reasoning": "Observed a solid bright line at the very bottom..."
+}</code></p>
+</blockquote>
+<h3 id="32-tta-texture-generation">3.2 文本生成频谱图的描述 (TTA / Texture Generation)</h3>
+<p>用于控制 Diffusion 模型生成特定质感的音频。</p>
+<blockquote>
+<p><strong>Template</strong>:
+<strong>Core Subject</strong>: {{SOUND_EVENT}} (e.g., A jazz saxophone solo).
+<strong>Acoustic Texture (Visual Mapping)</strong>:</p>
+<ul>
+<li><strong>Harmonics</strong>: Rich, stacked parallel curves indicating a warm tone.</li>
+<li><strong>Transients</strong>: Soft onset, not too sharp vertical edges (legato phrasing).</li>
+<li><strong>Background</strong>: Complete blackness (studio quality, no noise).</li>
+<li><strong>Frequency Balance</strong>: Even distribution from low-mids (300Hz) to presence (4kHz).
+<strong>Negative Prompt</strong>: Static noise texture, blurred horizontal smearing (reverb), disjointed lines, vertical grid patterns.</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="4-few-shot-templates">4. Few-shot Templates：上下文学习与编辑</h2>
+<p>这是本教程最关键的部分。通过提供“处理前”和“处理后”的样本，教会模型具体的<strong>编辑逻辑</strong>。</p>
+<h3 id="41-pattern-based-denoising">4.1 复杂噪声去除 (Pattern-based Denoising)</h3>
+<p>适用于非稳态噪声（如警报声、鸟叫声混入），传统滤波器难以处理，需要模型识别特定的“形状”并移除。</p>
+<blockquote>
+<p><strong>System Prompt</strong>:
+You are an intelligent spectrogram editor. Your goal is to separate the "Signal" (Human Speech) from the "Interference" (Background Alarm).</p>
+<p><strong>Few-shot Examples</strong>:</p>
+<p><strong>Example 1</strong>:</p>
+<ul>
+<li><strong>Input Image Description</strong>: Spectrogram containing wavy horizontal lines (Speech) layered with a repeating, chevron-shaped pattern (Siren).</li>
+<li><strong>Edit Instruction</strong>: "Remove the chevron-shaped patterns. Keep the wavy lines intact."</li>
+<li><strong>Output Visual Goal</strong>: Only the wavy lines remain. The areas where the siren was are replaced by background black or interpolated speech texture.</li>
+</ul>
+<p><strong>Example 2</strong>:</p>
+<ul>
+<li><strong>Input Image Description</strong>: Speech harmonics overlaid with vertical wide-band distinct rain noise stripes.</li>
+<li><strong>Edit Instruction</strong>: "Suppress the vertical rain stripes, preserving the horizontal harmonic continuity."</li>
+<li><strong>Output Visual Goal</strong>: Rain stripes reduced in intensity; speech harmonics remain continuous.</li>
+</ul>
+<p><strong>Current Task</strong>:</p>
+<ul>
+<li><strong>Input Image</strong>: [Attached Image]</li>
+<li><strong>Observation</strong>: The image contains speech mixed with a high-frequency chirp (bird song, appearing as short, high-pitched curves &gt; 4kHz).</li>
+<li><strong>Command</strong>: Identify and mask out the high-frequency chirps while preserving the lower frequency speech harmonics.</li>
+<li><strong>Output</strong>: Provide the binary mask coordinates or the edited spectrogram description.</li>
+</ul>
+</blockquote>
+<h3 id="42-style-transfer">4.2 风格迁移：从“干音”到“复古磁带” (Style Transfer)</h3>
+<p>教会模型如何添加特定的“缺陷美”。</p>
+<blockquote>
+<p><strong>Template</strong>:
+<strong>Task</strong>: Apply a "Vintage Cassette Tape" effect to the input spectrogram.</p>
+<p><strong>Style Reference (Visual Definition)</strong>:</p>
+<ol>
+<li><strong>Bandwidth Limiting</strong>: Cut off all visual information above 12kHz and below 100Hz (make those regions black).</li>
+<li><strong>Noise Floor</strong>: Add a layer of light, uniform grainy texture (tape hiss) across the entire image, specifically visible in silence gaps.</li>
+<li><strong>Saturation/distortion</strong>: Slightly thicken the harmonic lines (add saturation harmonics) and introduce micro-wobble to horizontal lines (Wow &amp; Flutter effect).</li>
+</ol>
+<p><strong>Input</strong>: {{CLEAN_DIGITAL_RECORDING}}
+<strong>Action</strong>: Transform the input according to the visual definition above.</p>
+</blockquote>
+<h3 id="43-inpainting-contextual-repair">4.3 音频 Inpainting / 掉字修复 (Contextual Repair)</h3>
+<p>利用周围的上下文（Context）来推断缺失部分。</p>
+<blockquote>
+<p><strong>Template</strong>:
+<strong>Context</strong>: The provided spectrogram has a rectangular "hole" (masked region) where the audio dropped out.
+<strong>Surrounding Context</strong>:</p>
+<ul>
+<li><strong>Left (Pre-mask)</strong>: Ending of a harmonic structure, pitch trending downwards.</li>
+<li><strong>Right (Post-mask)</strong>: Beginning of a new phoneme, pitch stable.
+<strong>Task</strong>: Inpaint the masked region.
+<strong>Generation Logic</strong>:</li>
+</ul>
+<ol>
+<li><strong>Continuity</strong>: Connect the harmonic lines from Left to Right. If the pitch trends down, continue that slope.</li>
+<li><strong>Texture Match</strong>: Match the pixel intensity (loudness) of the generated area to the immediate neighbors.</li>
+<li><strong>Avoid Artifacts</strong>: Do not generate vertical bright lines (clicks) at the mask boundaries. Smooth blending is required.</li>
+</ol>
+</blockquote>
+<hr />
+<h2 id="5-tool-call-agent-templates">5. Tool-call / Agent Templates：编排与推理</h2>
+<p>当模型无法直接操作像素，或者需要高质量、无损处理时，使用 RAG + Agent 模式调用 DAW 工具链。</p>
+<h3 id="51-chain-of-tools">5.1 自然语言 -&gt; 信号处理链 (Chain of Tools)</h3>
+<p>将模糊的形容词映射为物理参数。</p>
+<blockquote>
+<p><strong>System Prompt</strong>:
+You are the AI backend for a Digital Audio Workstation (DAW). You have access to a library of signal processing tools.
+<strong>Tools Available</strong>:</p>
+<ul>
+<li><code>EQ(frequency, gain_db, q_factor, type=['peak', 'shelf', 'cut'])</code></li>
+<li><code>Compressor(threshold_db, ratio, attack_ms, release_ms)</code></li>
+<li><code>Reverb(room_size, wet_dry_mix, decay_time_s)</code></li>
+<li><code>Distortion(drive_db, mix)</code></li>
+</ul>
+<p><strong>Rules of Thumb (RAG Knowledge)</strong>:</p>
+<ul>
+<li>"Muddy" (浑浊) -&gt; Cut Low-Mids (200-400Hz).</li>
+<li>"Harsh" (刺耳) -&gt; Cut High-Mids (2kHz-4kHz).</li>
+<li>"Radio Voice" -&gt; High Pass @ 500Hz + Low Pass @ 3kHz + Heavy Compression.</li>
+<li>"Distant" -&gt; High Reverb Wet mix (&gt;30%) + Low Pass Filter.</li>
+</ul>
+<p><strong>User Request</strong>: "{{USER_INPUT}}" (e.g., "Make my voice sound like I'm announcing inside a giant cathedral.")</p>
+<p><strong>Reasoning Chain (CoT)</strong>:</p>
+<ol>
+<li><strong>Analyze Intent</strong>: "Giant cathedral" implies a very large space with long decay tails. "Announcing" implies the voice needs to remain somewhat intelligible despite reverb.</li>
+<li><strong>Map to Params</strong>:<ul>
+<li>Reverb: Large room size (0.9), Long decay (3.0s), Wet mix (40%).</li>
+<li>EQ: To prevent muddiness in a large reverb, cut low frequencies (&lt; 100Hz).</li>
+</ul>
+</li>
+<li><strong>Refinement</strong>: Add a slight pre-delay to separate dry vocal from reverb tail for clarity.</li>
+</ol>
+<p><strong>JSON Output</strong>:
+<code>json
+{
+  "processing_chain": [
+    {
+      "tool": "EQ",
+      "parameters": {"frequency": 100, "gain_db": -12, "type": "high_pass"}
+    },
+    {
+      "tool": "Reverb",
+      "parameters": {"room_size": 0.9, "wet_dry_mix": 0.4, "decay_time_s": 3.0}
+    }
+  ]
+}</code></p>
+</blockquote>
+<h3 id="52-intelligent-editing">5.2 智能剪辑与对齐 (Intelligent Editing)</h3>
+<p>涉及时间轴操作的 Agent。</p>
+<blockquote>
+<p><strong>Task</strong>: Remove all silence and filler words ("um", "uh") from the podcast recording.
+<strong>Tools</strong>: <code>VAD_Segmenter</code>, <code>ASR_Transcriber</code>, <code>Audio_Cutter</code>, <code>Crossfader</code>.
+<strong>Execution Plan</strong>:</p>
+<ol>
+<li><strong>Detection</strong>: Run <code>ASR_Transcriber</code> with timestamps enabled. Identify segments labeled as "um" or "uh".</li>
+<li><strong>Refinement</strong>: Run <code>VAD_Segmenter</code> to find silence gaps &gt; 0.5s.</li>
+<li><strong>Action</strong>:<ul>
+<li>For fillers: Cut the segment [start, end].</li>
+<li>For silence: Truncate to max 0.2s.</li>
+</ul>
+</li>
+<li><strong>Smoothing</strong>: Apply <code>Crossfader</code> (duration=0.05s) at every cut point to prevent "clicking" artifacts (visualized as vertical lines in spectrogram).</li>
+</ol>
+</blockquote>
+<hr />
+<h2 id="6-negative-prompts-library">6. 负向提示库 (Negative Prompts Library)</h2>
+<p>在生成式音频（如 AudioLDM, Stable Audio）或图像到频谱的修复中，负向提示至关重要。</p>
+<h3 id="61-visual-artifacts-audio-issues">6.1 频谱图伪影 (Visual Artifacts -&gt; Audio Issues)</h3>
+<p>这些是只有在频谱图中才会出现的特定视觉问题，会导致严重的声音崩坏。</p>
+<ul>
+<li><code>Checkerboard artifacts</code>: 棋盘格伪影（导致金属机械音，常见于 Deconvolution 操作）。</li>
+<li><code>Phase discontinuity</code>: 相位不连续（导致声音忽大忽小或含糊不清）。</li>
+<li><code>Vertical grid lines</code>: 垂直网格线（导致周期性的 Click 噪音）。</li>
+<li><code>Blurred transients</code>: 模糊的瞬态（导致打击乐器失去冲击力，变成“噗噗”声）。</li>
+<li><code>Spectrogram tearing</code>: 频谱撕裂（黑块或空白，导致声音突然消失）。</li>
+</ul>
+<h3 id="62-general-audio-quality">6.2 通用音频质量 (General Audio Quality)</h3>
+<ul>
+<li><code>Low fidelity, low bitrate, mp3 artifacts, dithering noise</code>.</li>
+<li><code>Muffled, distant, underwater sound</code>.</li>
+<li><code>Clipping, distortion, over-saturated</code>.</li>
+<li><code>Reverb, echo, room ambience</code> (当需要干音时).</li>
+</ul>
+<hr />
+<h2 id="7-chain-of-density">7. 高级技巧：Chain-of-Density 提示法</h2>
+<p>为了在有限的 Token 内让模型理解复杂的音频纹理，可以使用密度链方法。</p>
+<blockquote>
+<p><strong>Prompt</strong>:
+"Describe the audio texture represented by this spectrogram.
+<strong>Iteration 1</strong>: Write a brief sentence describing the main event.
+<strong>Iteration 2</strong>: Rewrite the sentence, adding details about frequency range and dynamics.
+<strong>Iteration 3</strong>: Rewrite again, incorporating specific visual descriptors like 'harmonics spacing', 'transient sharpness', and 'noise floor intensity'.
+<strong>Final Output</strong>: The Iteration 3 description."</p>
+</blockquote>
+<hr />
+<h2 id="8">8. 练习题</h2>
+<p><strong>练习 1：从视觉到参数 (Zero-shot)</strong>
+你看到一张频谱图，其 4000Hz 到 8000Hz 之间有极其强烈的能量（显得非常亮），听起来非常刺耳（Sibilance/齿音）。请编写一个 Tool-call Prompt，调用 <code>De-esser</code> 或 <code>EQ</code> 工具来修复它。
+<em>Hint：你需要描述目标频率范围，并要求衰减（Gain reduction）。</em></p>
+<p><strong>练习 2：Few-shot 风格克隆</strong>
+你需要将一段普通钢琴曲变成“老旧收音机里传来的声音”。请设计由三部分组成的 Few-shot Prompt：</p>
+<ol>
+<li>描述干净钢琴谱的样子。</li>
+<li>描述收音机噪声谱的样子（带通滤波+底噪）。</li>
+<li>指导模型将两者融合（叠加噪声+应用滤波 Mask）。</li>
+</ol>
+<p><strong>练习 3：Agent 异常处理</strong>
+编写一个 Agent System Prompt，规定当用户要求“去除人声”但工具（如 Demucs）分离失败（残留过多）时的 <strong>Fallback（回退）策略</strong>。
+<em>Hint：如果分离后的 <code>vocals</code> 轨道能量仍高于阈值，尝试调用另一个更激进的 <code>EQ</code> 切除中频，或向用户报告“无法完全分离”。</em></p>
+<p><strong>答案（折叠）</strong></p>
+<details>
+<summary>点击查看参考答案</summary>
+<ul>
+<li>
+<p><strong>练习 1 答案</strong>:
+    Prompt: "用户音频在 4kHz-8kHz 频段存在过强的能量堆积（齿音）。请配置 EQ 工具：使用 Peaking Filter，中心频率设为 6000Hz，Q值设为 2.0，增益（Gain）设为 -6dB 以抑制刺耳感。或者调用 De-esser，阈值设为 -20dB，频率范围 4k-8k。"</p>
+</li>
+<li>
+<p><strong>练习 2 答案</strong>:
+    Instruction: "Transform the input piano spectrogram to match the 'Old Radio' reference style."
+    Example 1 (Input): "Full range (20Hz-20kHz) clear harmonic lines."
+    Example 2 (Target Style): "Band-limited (300Hz-3kHz only). Areas outside this band are black. Overlay a constant semi-transparent grainy noise texture across the visible band."
+    Task: "Apply the Band-limiting mask and Noise texture from Example 2 to the Input."</p>
+</li>
+<li>
+<p><strong>练习 3 答案</strong>:
+    System Prompt: "...Step 2: Check Separation Quality. Calculate the average RMS of the separated vocal track. If RMS &gt; -30dB (meaning vocals are still present), trigger Fallback Plan A: Apply a dynamic EQ cut of -10dB at 1kHz-3kHz on the instrumental track. If still failing, return message: 'Separation imprecise, applied fallback EQ suppression.'"</p>
+</li>
+</ul>
+</details>
+<hr />
+<h2 id="9-gotchas">9. 常见陷阱 (Gotchas)</h2>
+<ol>
+<li><strong>“看起来很美”陷阱</strong>：扩散模型生成的频谱图可能视觉上非常平滑漂亮，但由于忽略了<strong>相位（Phase）</strong>的一致性，通过 Vocoder 还原后听起来像机器音。<ul>
+<li><em>Fix</em>: 在 Prompt 中强调“Phase coherence”（虽然很难直接控制），或者配合使用基于 Latent 的 Audio Diffusion 模型，而不是纯图像模型。</li>
+</ul>
+</li>
+<li><strong>时间尺度的混淆</strong>：频谱图的 X 轴拉伸会极大地改变听感（变速）。在 Prompt 中如果未指定 aspect ratio 或时长，生成的音频可能忽快忽慢。<ul>
+<li><em>Fix</em>: 总是指定 <code>duration</code> 或 <code>bpm</code> 约束。</li>
+</ul>
+</li>
+<li><strong>对数 vs 线性频率</strong>：音乐通常使用 Log 频率轴（符合人耳音高感知），而某些工业分析使用线性轴。如果 Prompt 没搞对，模型生成的“高频细节”可能会出现在错误的位置。<ul>
+<li><em>Fix</em>: 明确指定 <code>Log-Mel Spectrogram</code> 或 <code>Linear Spectrogram</code>。</li>
+</ul>
+</li>
+</ol>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter13.html" class="nav-link prev">← Appendix A：频谱图与梅尔谱“配方手册” (Chapter 13)</a><a href="chapter15.html" class="nav-link next">Appendix C：工具清单与工作流积木 (Tool Checklist & Workflow Blocks) →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

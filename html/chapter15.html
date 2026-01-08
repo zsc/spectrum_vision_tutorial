@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>Appendix C：工具清单与工作流积木 (Tool Checklist & Workflow Blocks)</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">把音频变成视觉：从频谱图到“可编辑的声音”——教程目录（index.md）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 1：从音频到图像：频谱图 / 梅尔谱的“表示论”与可逆性</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 2：跨模态对应关系——把视觉任务映射到音频任务的统一坐标系</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 3：传统视觉处理任务 → 传统音频处理任务（可落地算法映射）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 4：生成式视觉模型在频谱上的用法：Diffusion / GAN / VAE / AR</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 5：Vision-LLM / 多模态模型：把频谱图当图片做理解与推理</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 6：Few-shot Prompt Engineering：从“示例”获得可控音频编辑能力</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 7：可控编辑范式：Mask、对齐与局部重写 (Inpainting & Editing)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 8：RAG 与 Tool-call Agent：把 DAW 当 Photoshop，把工具链变成“可编排的动作”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 9: 预训练与对齐：图文混 Pretrain 给音频 Pretrain 的启发</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 10：评估与指标：把图像指标迁移到音频要注意什么</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 11：工程落地：从 Demo 到产品（实时、隐私、交互、可复现）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 12: 案例库与练习：把对应关系变成手感</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Appendix A：频谱图与梅尔谱“配方手册” (Chapter 13)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Appendix B：Prompt 模板库与工程指南 (Zero-shot / Few-shot / Tool-call)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Appendix C：工具清单与工作流积木 (Tool Checklist & Workflow Blocks)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Appendix D：术语表与常见伪影速查 (Glossary & Artifacts Cheat Sheet)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="appendix-c-tool-checklist-workflow-blocks">Appendix C：工具清单与工作流积木 (Tool Checklist &amp; Workflow Blocks)</h1>
+<h2 id="1-agent">1. 开篇：构建音频 Agent 的“手”与“眼”</h2>
+<p>在前面的章节中，我们将“频谱图”确立为音频编辑的视觉界面。然而，Vision-LLM 虽然拥有“大脑”去理解这些图像，却无法直接通过意念修改音频文件。它需要<strong>工具（Tools）</strong>。</p>
+<p>如果把音频编辑比作 Photoshop 修图：</p>
+<ul>
+<li><strong>Vision-LLM/LLM</strong> 是操作者，负责审美、决策和规划。</li>
+<li><strong>工具库</strong> 是左侧的工具栏（选框、画笔、橡皮擦）和顶部的菜单栏（滤镜、调整）。</li>
+<li><strong>RAG</strong> 是参考资料库和预设管理器（动作预设、LUTs、笔刷库）。</li>
+</ul>
+<p>本附录将为你提供一份详尽的“军火库”，并将这些工具抽象为 Agent 协议中的 <strong>Actions</strong>。我们将工具分为四个层级：<strong>基础几何层</strong>、<strong>分析感知层</strong>、<strong>神经生成层</strong> 和 <strong>DSP 效果层</strong>。</p>
+<hr />
+<h2 id="2-io-the-geometry-layer">2. 第一层：基础几何与 IO 层 (The Geometry Layer)</h2>
+<p><strong>定位：</strong> 处理音频的“物理形态”。相当于图像处理中的裁剪（Crop）、缩放（Resize）、格式转换（Convert）和画布管理。这些工具必须是确定性的、零幻觉的。</p>
+<p>| 工具/库 | 视觉映射 | 核心功能 (Agent Actions) | 典型应用场景 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">工具/库</th>
+<th style="text-align: left;">视觉映射</th>
+<th style="text-align: left;">核心功能 (Agent Actions)</th>
+<th style="text-align: left;">典型应用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FFmpeg</strong></td>
+<td style="text-align: left;"><strong>Canvas Ops</strong><br>(画布操作)</td>
+<td style="text-align: left;"><code>trim</code> (剪切时间)<br><code>concat</code> (拼接)<br><code>resample</code> (调整分辨率)<br><code>mix</code> (图层混合)</td>
+<td style="text-align: left;">所有工作流的入口与出口。格式转码、统一采样率、声道合并、音视频分离。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SoX</strong></td>
+<td style="text-align: left;"><strong>Batch Process</strong><br>(批处理)</td>
+<td style="text-align: left;"><code>norm</code> (归一化/自动色阶)<br><code>silence_remove</code> (去透明像素)<br><code>fade</code> (边缘羽化)</td>
+<td style="text-align: left;">快速清洗数据、去除首尾静音、调整音量、简单的格式规整。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Rubberband</strong></td>
+<td style="text-align: left;"><strong>Transform</strong><br>(变形工具)</td>
+<td style="text-align: left;"><code>time_stretch</code> (拉伸宽度)<br><code>pitch_shift</code> (垂直位移)</td>
+<td style="text-align: left;"><strong>关键工具</strong>：在不改变音高的情况下改变时长（对齐 TTS 音频到原视频口型），或不改变时长改变音高。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Python (Librosa/Scipy)</strong></td>
+<td style="text-align: left;"><strong>Raw Pixel Access</strong><br>(像素级读写)</td>
+<td style="text-align: left;"><code>load/save</code><br><code>compute_spec</code> (生成缩略图)</td>
+<td style="text-align: left;">将音频加载为 Numpy 数组，供模型读取；将处理后的数组写回 WAV 文件。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="agent-action-audiogeometryop">Agent Action 示例：<code>AudioGeometryOp</code></h3>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;audio_geometry_op&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Perform basic geometric operations: trim, pad, or resample.&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;parameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;operation&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;enum&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;trim&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;pad&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;resample&quot;</span><span class="p">]},</span>
+<span class="w">    </span><span class="nt">&quot;start_time&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;number&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Start time in seconds (for trim)&quot;</span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;end_time&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;number&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;End time in seconds&quot;</span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;target_sr&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;integer&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Target sample rate (e.g., 44100)&quot;</span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<hr />
+<h2 id="3-the-analysis-layer">3. 第二层：分析与感知层 (The Analysis Layer)</h2>
+<p><strong>定位：</strong> 充当 Agent 的“眼睛”和“传感器”。用于理解音频内容，建立坐标系，生成 Mask（选区）。</p>
+<p>| 工具/模型 | 视觉映射 | 核心功能 (Agent Actions) | 深度解析 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">工具/模型</th>
+<th style="text-align: left;">视觉映射</th>
+<th style="text-align: left;">核心功能 (Agent Actions)</th>
+<th style="text-align: left;">深度解析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Whisper (OpenAI)</strong><br><strong>FunASR</strong></td>
+<td style="text-align: left;"><strong>OCR</strong><br>(文字识别)</td>
+<td style="text-align: left;"><code>transcribe</code><br><code>timestamp_extraction</code></td>
+<td style="text-align: left;">不仅转录文字，<strong>最重要的是获取 word-level timestamps</strong>。这是实现“编辑文字即编辑音频”的基础坐标系。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Montreal Forced Aligner (MFA)</strong></td>
+<td style="text-align: left;"><strong>Grid/Guides</strong><br>(参考线/网格)</td>
+<td style="text-align: left;"><code>phoneme_alignment</code></td>
+<td style="text-align: left;">比 Whisper 更精细，能获取“音素级”时间戳（如 /s/ 在哪一毫秒）。用于精细的口型同步和换字编辑。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PyAnnote / Diarization</strong></td>
+<td style="text-align: left;"><strong>Face Detection</strong><br>(人脸检测)</td>
+<td style="text-align: left;"><code>speaker_diarization</code></td>
+<td style="text-align: left;">区分“谁在说话”。输出：0-5s 是 Speaker A，5-10s 是 Speaker B。用于多说话人场景的分轨。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CREPE / Parselmouth</strong></td>
+<td style="text-align: left;"><strong>Skeleton</strong><br>(骨架提取)</td>
+<td style="text-align: left;"><code>extract_pitch</code> (F0)</td>
+<td style="text-align: left;">提取音高曲线。相当于提取人物姿态骨架。用于由原来的说话语气驱动新的音色。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>BeatNet / Madmom</strong></td>
+<td style="text-align: left;"><strong>Grid Snapping</strong><br>(对齐网格)</td>
+<td style="text-align: left;"><code>detect_beats</code><br><code>detect_downbeats</code></td>
+<td style="text-align: left;">提取音乐的 BPM 和小节线。用于音乐剪辑时自动吸附到拍子上（Snap to Grid）。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="agent-action-getcontentlayout">Agent Action 示例：<code>GetContentLayout</code></h3>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;get_content_layout&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Analyze audio to get temporal layout of words, speakers, or beats.&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;parameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;enum&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;transcription&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;diarization&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;beat_grid&quot;</span><span class="p">]},</span>
+<span class="w">    </span><span class="nt">&quot;return_format&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;enum&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;json_timestamps&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;text_summary&quot;</span><span class="p">]}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<hr />
+<h2 id="4-the-neural-layer">4. 第三层：神经生成与修复层 (The Neural Layer)</h2>
+<p><strong>定位：</strong> 处理复杂的、非线性的语义任务。相当于 Photoshop 的“智能对象”、“内容识别填充”和“神经滤镜”。</p>
+<h3 id="41-separation-layer-unstacking">4.1 分离与提取 (Separation = Layer Unstacking)</h3>
+<ul>
+<li><strong>工具</strong>: <strong>Demucs (Hybrid Transformer)</strong>, <strong>Spleeter</strong>, <strong>MDX-Net</strong></li>
+<li><strong>视觉映射</strong>: 抠图 / 图层分离。</li>
+<li><strong>Agent 用法</strong>:<ul>
+<li><em>“把人声提出来修一下”</em> -&gt; 调用 Demucs 得到 Vocals 和 Instrumental。</li>
+<li><em>“去掉鼓声”</em> -&gt; 提取 Drums 轨并静音。</li>
+<li><strong>Gotcha</strong>: 分离模型会引入相位失真，且很难完美复原。Agent 需知晓这一点，尽量避免不必要的分离。</li>
+</ul>
+</li>
+</ul>
+<h3 id="42-ttsvc-style-transfer">4.2 语音合成与转换 (TTS/VC = Style Transfer)</h3>
+<ul>
+<li><strong>工具</strong>: <strong>XTTS / Tortoise (Few-shot TTS)</strong>, <strong>RVC (Retrieval-based Voice Conversion)</strong>, <strong>So-VITS-SVC</strong></li>
+<li><strong>视觉映射</strong>: 风格迁移 / DeepFake / 纹理合成。</li>
+<li><strong>Agent 用法</strong>:<ul>
+<li><em>“用他的声音念这句话”</em> -&gt; 截取一段该用户的音频作为 Prompt -&gt; XTTS 生成。</li>
+<li><em>“把男声变女声”</em> -&gt; RVC 推理（Pitch +12）。</li>
+<li><strong>关键 Action</strong>: <code>CloneVoice</code> (输入参考音频 + 目标文本)。</li>
+</ul>
+</li>
+</ul>
+<h3 id="43-restoration-healing-brush">4.3 修复与增强 (Restoration = Healing Brush)</h3>
+<ul>
+<li><strong>工具</strong>: <strong>VoiceFixer</strong>, <strong>HiFi-GAN</strong>, <strong>DeepFilterNet</strong>, <strong>AudioUNet (Super-res)</strong></li>
+<li><strong>视觉映射</strong>: 降噪 / 去模糊 / 超分辨率。</li>
+<li><strong>Agent 用法</strong>:<ul>
+<li><em>“去混响”</em> -&gt; 消除房间反射（Dereverb）。</li>
+<li><em>“老录音修复”</em> -&gt; 联合降噪 + 频带扩展（补全高频）。</li>
+</ul>
+</li>
+</ul>
+<h3 id="44-generation-txt2img">4.4 音乐/音效生成 (Generation = Txt2Img)</h3>
+<ul>
+<li><strong>工具</strong>: <strong>MusicGen (Meta)</strong>, <strong>AudioLDM</strong></li>
+<li><strong>视觉映射</strong>: 文生图。</li>
+<li><strong>Agent 用法</strong>:<ul>
+<li><em>“加一段悲伤的背景音乐”</em> -&gt; MusicGen Prompting -&gt; 自动 Loop 处理 -&gt; 混音。</li>
+</ul>
+</li>
+</ul>
+<h3 id="agent-action-neuraledit">Agent Action 示例：<code>NeuralEdit</code></h3>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;neural_edit&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Apply AI-based transformation to audio.&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;parameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;task&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;enum&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;separate&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;restore&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;voice_conversion&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;inpainting&quot;</span><span class="p">]},</span>
+<span class="w">    </span><span class="nt">&quot;model_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Specific model to use, e.g., &#39;demucs_v4&#39;&quot;</span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;params&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;object&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;properties&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;text_prompt&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">},</span>
+<span class="w">        </span><span class="nt">&quot;reference_audio&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Path to reference audio for cloning&quot;</span><span class="p">},</span>
+<span class="w">        </span><span class="nt">&quot;stems_to_save&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;array&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;items&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">}}</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<hr />
+<h2 id="5-dsp-the-adjustment-layer">5. 第四层：DSP 效果器层 (The Adjustment Layer)</h2>
+<p><strong>定位：</strong> 传统的信号处理模块。相当于“调整图层”（曲线、色阶、色彩平衡）。它们计算量小，可解释性强，是最后润色的关键。</p>
+<p>| 效果器 (Effect) | 视觉映射 | 作用域 | 核心参数 (Agent 需要调节的 knobs) |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">效果器 (Effect)</th>
+<th style="text-align: left;">视觉映射</th>
+<th style="text-align: left;">作用域</th>
+<th style="text-align: left;">核心参数 (Agent 需要调节的 knobs)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>EQ (Equalizer)</strong></td>
+<td style="text-align: left;"><strong>Color Balance</strong><br>(色彩平衡/曲线)</td>
+<td style="text-align: left;">频域</td>
+<td style="text-align: left;"><code>low_gain</code>, <code>mid_gain</code>, <code>high_gain</code>, <code>cutoff_freq</code>。用于修正音色（如去除沉闷的低频）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Compressor</strong></td>
+<td style="text-align: left;"><strong>Contrast/Levels</strong><br>(对比度/色阶)</td>
+<td style="text-align: left;">动态范围</td>
+<td style="text-align: left;"><code>threshold</code> (阈值), <code>ratio</code> (压缩比)。用于让声音更紧实，听起来更响亮。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Reverb</strong></td>
+<td style="text-align: left;"><strong>Glow/Blur</strong><br>(光晕/模糊)</td>
+<td style="text-align: left;">空间域</td>
+<td style="text-align: left;"><code>room_size</code>, <code>wet_mix</code>。用于增加空间感，或者掩盖拼接处的瑕疵（类似羽化）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Limiter</strong></td>
+<td style="text-align: left;"><strong>Clipping Mask</strong><br>(限幅)</td>
+<td style="text-align: left;">动态范围</td>
+<td style="text-align: left;"><code>ceiling</code> (天花板)。防止波形超过 0dB 导致爆音（过曝）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Gain/Fader</strong></td>
+<td style="text-align: left;"><strong>Opacity/Brightness</strong><br>(透明度/亮度)</td>
+<td style="text-align: left;">能量</td>
+<td style="text-align: left;"><code>db_change</code>。调节音量大小。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>工具实现推荐</strong>: Python 中的 <code>pedalboard</code> (Spotify开源) 或 <code>pysox</code>。</p>
+<hr />
+<h2 id="6-rag-agent">6. RAG 策略：检索什么来辅助 Agent？</h2>
+<p>单纯给 Agent 工具是不够的，我们需要 RAG 来充当“经验丰富的录音师”。</p>
+<h3 id="61-recipe-retrieval">6.1 检索“处理配方” (Recipe Retrieval)</h3>
+<p>用户说“我要电话音效”，Agent 不应该从零猜参数，而应该检索 JSON 配置。</p>
+<ul>
+<li><strong>Query</strong>: "Telephone voice effect settings"</li>
+<li><strong>Retrieved Doc</strong>:</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;effect_chain&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;highpass&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;freq&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">400</span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;lowpass&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;freq&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3000</span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;distortion&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;amount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;mono&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="62-style-reference">6.2 检索“风格参考” (Style Reference)</h3>
+<p>用户说“像 90 年代磁带一样的质感”。</p>
+<ul>
+<li><strong>Retrieval</strong>: 从向量数据库中检索一段真实的磁带底噪（Noise Print）和频响曲线数据。</li>
+<li><strong>Action</strong>: 将底噪混合（Mix）进音频，并应用对应的 EQ 曲线。</li>
+</ul>
+<h3 id="63-doc-retrieval">6.3 检索“工具文档” (Doc Retrieval)</h3>
+<p>当 Agent 遇到复杂的 <code>ffmpeg</code> 报错时，检索 <code>ffmpeg</code> 的 <code>filter_complex</code> 语法文档进行自我修正。</p>
+<hr />
+<h2 id="7-workflow-recipes">7. 典型工作流积木 (Workflow Recipes)</h2>
+<p>我们将原子动作串联成典型的 Agent 任务流。</p>
+<h3 id="a-the-word-swapper">场景 A：基于文本的语音编辑 (The "Word Swapper")</h3>
+<blockquote>
+<p>目标：将音频中的“苹果”替换为“香蕉”，保持原说话人音色。</p>
+</blockquote>
+<ol>
+<li><strong>Analyze</strong>: 调用 <code>Whisper</code> 获取全文本及时间戳。</li>
+<li><strong>Locate</strong>: 在 JSON 中找到“苹果”对应的 <code>start=2.5s, end=3.1s</code>。</li>
+<li><strong>Synthesize</strong>:<ul>
+<li>提取 2.5s 前后的 10s 音频作为 <code>ref_audio</code>。</li>
+<li>调用 <code>XTTS</code> / <code>CloneVoice</code> 生成“香蕉”。</li>
+<li>检查生成时长，若不匹配，调用 <code>TimeStretch</code> 调整至 0.6s 左右。</li>
+</ul>
+</li>
+<li><strong>Inpaint</strong>:<ul>
+<li>在 2.5s-3.1s 处挖空原音频。</li>
+<li>填入新音频。</li>
+<li><strong>关键一步</strong>：在接缝处（2.5s 和 3.1s）应用 20ms 的 <code>CrossFade</code>（交叉淡入淡出），防止爆音。</li>
+</ul>
+</li>
+</ol>
+<h3 id="b-the-podcast-engineer">场景 B：智能播客后期 (The "Podcast Engineer")</h3>
+<blockquote>
+<p>目标：清理噪点，并在有人说话时自动压低背景音乐（Ducking）。</p>
+</blockquote>
+<ol>
+<li><strong>Separate</strong>: 使用 <code>Demucs</code> 分离人声轨（Vocals）和伴奏轨（Music，若有）。</li>
+<li><strong>Clean</strong>: 对 Vocals 轨运行 <code>VoiceFixer</code> 或降噪器。</li>
+<li><strong>Gate</strong>: 对 Vocals 轨应用 <code>SilenceRemoval</code> 或 Noise Gate，彻底静音非说话片段。</li>
+<li><strong>Mix &amp; Duck</strong>:<ul>
+<li>加载背景音乐（BGM）。</li>
+<li>计算 Vocals 的 RMS 能量曲线（Sidechain 信号）。</li>
+<li>当 Vocals 能量 &gt; 阈值时，将 BGM 音量降低 -10dB。</li>
+<li>混合两轨。</li>
+</ul>
+</li>
+<li><strong>Master</strong>: 应用 <code>Limiter</code> 确保输出不超过 -1dB。</li>
+</ol>
+<hr />
+<h2 id="8-gotchas">8. 常见陷阱与调试 (Gotchas)</h2>
+<p>在工程化这些工具时，Agent 经常会踩坑，需要特别的 System Prompt 警告：</p>
+<ol>
+<li>
+<p><strong>采样率地狱 (The Sample Rate mismatch)</strong></p>
+<ul>
+<li><strong>现象</strong>: 音频变调（像花栗鼠或怪兽），或者时长对不上。</li>
+<li><strong>原因</strong>: 把 44.1kHz 的音频直接拼接到 16kHz 的模型输出上。</li>
+<li><strong>规则</strong>: <strong>Always Resample First</strong>. 所有输入 Agent 的音频，第一步必须统一转为 44.1kHz (或 24kHz/16kHz，视主模型而定)。</li>
+</ul>
+</li>
+<li>
+<p><strong>立体声与单声道 (Channels)</strong></p>
+<ul>
+<li><strong>现象</strong>: 处理完少了一边耳朵，或者报错 <code>Shape mismatch</code>。</li>
+<li><strong>规则</strong>: 明确工具是处理 Mono 还是 Stereo。很多 AI 模型只接受 Mono。必要时先 <code>Downmix</code>，处理完再尝试恢复立体声场。</li>
+</ul>
+</li>
+<li>
+<p><strong>幻觉时间戳 (Timestamp Hallucination)</strong></p>
+<ul>
+<li><strong>现象</strong>: Whisper 说单词在 3.5s 结束，但实际上 3.6s 还有发音的尾巴，导致剪切时丢字。</li>
+<li><strong>规则</strong>: <strong>Padding is King</strong>. 在所有的剪切操作中，自动向外扩展（Pad）50ms-100ms，以此作为安全余量。</li>
+</ul>
+</li>
+<li>
+<p><strong>显存溢出 (VRAM Management)</strong></p>
+<ul>
+<li><strong>现象</strong>: <code>CUDA Out of Memory</code>.</li>
+<li><strong>规则</strong>: Agent 必须实现<strong>模型卸载</strong>机制。用完 Whisper 立刻卸载到 CPU，再加载 MusicGen。不要同时把所有大模型常驻显存。</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="9">9. 练习题</h2>
+<h3 id="_1">基础题</h3>
+<ol>
+<li>
+<p><strong>工具匹配</strong>: 想要去掉老电影录音中的电流声（宽带噪声）和突然的爆音（瞬态噪声），应该分别检索哪类工具？
+    <details markdown="1">
+    <summary><em>提示</em></summary>
+    分别对应频域统计去噪和时域瞬态抑制。
+    </details>
+    <details markdown="1">
+    <summary><em>答案</em></summary>
+    电流声：Spectral Denoise / DeepFilterNet (AI降噪)；爆音：De-clicker / Transient Shaper。
+    </details></p>
+</li>
+<li>
+<p><strong>API 设计</strong>: 设计一个 <code>SmartCrop</code> 的 Action，它的功能是“自动剪掉开头和结尾的静音，只保留有人声的部分”。请写出 JSON 参数定义。
+    <details markdown="1">
+    <summary><em>答案</em></summary></p>
+</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;smart_crop_silence&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;parameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;audio_path&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;threshold_db&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;number&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;default&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">-40</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Silence threshold&quot;</span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;min_silence_duration&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;number&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;default&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Min duration to consider as silence&quot;</span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;padding&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;number&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;default&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Seconds to keep around the audio&quot;</span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>&lt;/details&gt;
+</code></pre></div>
+
+<h3 id="_2">挑战题</h3>
+<ol start="3">
+<li>
+<p><strong>工作流构建</strong>: 许多“AI 翻唱”视频不仅换了音色，还把中文歌变成了英文版（或反之）。请构建这样一个 Agent 工作流的详细步骤，包括分离、翻译、对齐和合成。
+    <details markdown="1">
+    <summary><em>提示</em></summary>
+    涉及 Demucs (分离) -&gt; Whisper (ASR) -&gt; LLM (翻译) -&gt; TTS (生成新语言) -&gt; RVC (音色迁移回原歌手) -&gt; Mix。难点在于时长对齐。
+    </details>
+    <details markdown="1">
+    <summary><em>答案思路</em></summary></p>
+<ol>
+<li><strong>Demucs</strong>: 分离人声(V)与伴奏(I)。</li>
+<li><strong>Whisper</strong>: 转录 V 得到中文歌词 + 时间戳。</li>
+<li><strong>Translation</strong>: LLM 将中文歌词翻译为英文，尽量匹配音节数。</li>
+<li><strong>TTS</strong>: 生成英文人声（此时是 TTS 机器音）。</li>
+<li><strong>Time-Stretch</strong>: 强行拉伸/压缩英文 TTS 片段，使其时长与原中文分句时长一致（关键！否则拍子对不上）。</li>
+<li><strong>RVC</strong>: 用原 V 轨作为参考，将英文 TTS 的音色转换回原歌手音色。</li>
+<li><strong>Mix</strong>: 将转换后的英文 V 与原伴奏 I 混合。
+</details></li>
+</ol>
+</li>
+</ol>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter14.html" class="nav-link prev">← Appendix B：Prompt 模板库与工程指南 (Zero-shot / Few-shot / Tool-call)</a><a href="chapter16.html" class="nav-link next">Appendix D：术语表与常见伪影速查 (Glossary & Artifacts Cheat Sheet) →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

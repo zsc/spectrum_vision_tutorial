@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>Chapter 3：传统视觉处理任务 → 传统音频处理任务（可落地算法映射）</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">把音频变成视觉：从频谱图到“可编辑的声音”——教程目录（index.md）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 1：从音频到图像：频谱图 / 梅尔谱的“表示论”与可逆性</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 2：跨模态对应关系——把视觉任务映射到音频任务的统一坐标系</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 3：传统视觉处理任务 → 传统音频处理任务（可落地算法映射）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 4：生成式视觉模型在频谱上的用法：Diffusion / GAN / VAE / AR</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 5：Vision-LLM / 多模态模型：把频谱图当图片做理解与推理</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 6：Few-shot Prompt Engineering：从“示例”获得可控音频编辑能力</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 7：可控编辑范式：Mask、对齐与局部重写 (Inpainting & Editing)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 8：RAG 与 Tool-call Agent：把 DAW 当 Photoshop，把工具链变成“可编排的动作”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 9: 预训练与对齐：图文混 Pretrain 给音频 Pretrain 的启发</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 10：评估与指标：把图像指标迁移到音频要注意什么</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 11：工程落地：从 Demo 到产品（实时、隐私、交互、可复现）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 12: 案例库与练习：把对应关系变成手感</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Appendix A：频谱图与梅尔谱“配方手册” (Chapter 13)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Appendix B：Prompt 模板库与工程指南 (Zero-shot / Few-shot / Tool-call)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Appendix C：工具清单与工作流积木 (Tool Checklist & Workflow Blocks)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Appendix D：术语表与常见伪影速查 (Glossary & Artifacts Cheat Sheet)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="chapter-3">Chapter 3：传统视觉处理任务 → 传统音频处理任务（可落地算法映射）</h1>
+<h2 id="1">1. 开篇段落</h2>
+<p>在深度学习接管一切之前，图像处理（CV）和数字信号处理（DSP）已经各自发展了几十年。有趣的是，当我们把音频转换为频谱图（Spectrogram）后，这两个平行的宇宙发生了惊人的重叠。</p>
+<p>本章的核心任务是<strong>建立直觉映射</strong>。我们将不仅限于“这像什么”，而是深入到“怎么做”。我们将拆解超分、去噪、修复、风格迁移等经典视觉任务，揭示它们在音频领域的孪生兄弟。掌握这些，你就能解锁一种超能力：<strong>用 Photoshop 的思维修音频，用 Lightroom 的逻辑做混音。</strong></p>
+<h2 id="2">2. 核心论述：从像素操作到频谱操作</h2>
+<h3 id="31-sr-super-resolution-bwe-bandwidth-extension">3.1 SR (Super-Resolution) ↔ BWE (Bandwidth Extension / 频带扩展)</h3>
+<p><strong>任务定义：</strong></p>
+<ul>
+<li><strong>视觉 (SR)</strong>：从低分辨率（模糊、马赛克）图像恢复高分辨率细节。</li>
+<li><strong>音频 (BWE)</strong>：从低采样率（如 8kHz 电话音、16kHz 老广播）恢复高采样率（44.1kHz/48kHz）的高频成分。</li>
+</ul>
+<p><strong>深度解析：</strong>
+在图像中，低分辨率意味着像素格变大，边缘锯齿化。在音频频谱图中，低采样率意味着<strong>图像的 Y 轴（频率）被从中间切断了</strong>。
+一张 16kHz 采样率的频谱图，最高频率只有 8kHz。BWE 的任务就是<strong>“画出”8kHz 以上原本不存在的画面</strong>。</p>
+<ul>
+<li>
+<p><strong>传统插值 vs. 频谱复制</strong>：</p>
+<ul>
+<li><em>视觉</em>：双三次插值（Bicubic）只会让模糊的图像变大，不会增加纹理。</li>
+<li><em>音频</em>：简单的上采样（Upsampling）不会增加高频，只会增加空白。</li>
+<li><em>SBR 技术</em>：早期音频编解码（如 HE-AAC）使用“频谱带复制”（Spectral Band Replication）。它把低频的纹理“复制粘贴”到高频去，然后调整一下能量。这就像把图像左下角的草地纹理复制到右上角去填补空白。</li>
+</ul>
+</li>
+<li>
+<p><strong>AI 时代的 SR/BWE</strong>：</p>
+<ul>
+<li>现在我们使用生成模型预测高频。</li>
+<li><strong>Rule of Thumb</strong>：图像 SR 依赖“边缘先验”（世界由清晰轮廓组成）；音频 BWE 依赖<strong>“谐波级数”</strong>。如果基频在 440Hz，且有丰富的泛音列，模型需要计算出 8800Hz、17600Hz 处应该有没有能量，而不是瞎猜。</li>
+</ul>
+</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="n">Visual</span><span class="w"> </span><span class="p">(</span><span class="n">SR</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">Scaling</span><span class="w"> </span><span class="n">Up</span><span class="w">            </span><span class="n">Audio</span><span class="w"> </span><span class="p">(</span><span class="n">BWE</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">Outpainting</span><span class="w"> </span><span class="n">Upwards</span>
+<span class="o">+-------+</span><span class="w">                          </span><span class="o">^</span><span class="w"> </span><span class="n">Frequency</span><span class="w"> </span><span class="p">(</span><span class="n">Y</span><span class="p">)</span>
+<span class="o">|</span><span class="w"> </span><span class="n">Low</span><span class="w">   </span><span class="o">|</span><span class="w">  </span><span class="o">--&gt;</span><span class="w">  </span><span class="n">Missing</span><span class="o">?</span><span class="w">           </span><span class="o">|</span>
+<span class="o">|</span><span class="w"> </span><span class="n">Res</span><span class="w">   </span><span class="o">|</span><span class="w">                          </span><span class="o">|</span><span class="w"> </span><span class="o">+----------------------+</span>
+<span class="o">+-------+</span><span class="w">                          </span><span class="o">|</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="o">???</span><span class="w"> </span><span class="n">Generated</span><span class="w"> </span><span class="n">HF</span><span class="w"> </span><span class="o">???</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="o">&lt;---</span><span class="w"> </span><span class="n">The</span><span class="w"> </span><span class="s">&quot;Air&quot;</span><span class="w"> </span><span class="n">band</span>
+<span class="w">                                   </span><span class="o">|</span><span class="w"> </span><span class="o">+----------------------+</span><span class="w">      </span><span class="p">(</span><span class="mi">10</span><span class="n">kHz</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">20</span><span class="n">kHz</span><span class="p">)</span>
+<span class="w">                                   </span><span class="o">|</span><span class="w"> </span><span class="o">+----------------------+</span>
+<span class="w">                                   </span><span class="o">|</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Existing</span><span class="w"> </span><span class="n">Low</span><span class="w"> </span><span class="n">Freqs</span><span class="w">   </span><span class="o">|</span>
+<span class="w">                                   </span><span class="o">|</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="p">(</span><span class="n">Base</span><span class="w"> </span><span class="n">Content</span><span class="p">)</span><span class="w">       </span><span class="o">|</span>
+<span class="w">                                   </span><span class="o">|</span><span class="w"> </span><span class="o">+----------------------+</span>
+<span class="w">                                   </span><span class="o">+--------------------------&gt;</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+</code></pre></div>
+
+<h3 id="32-denoise-restoration">3.2 Denoise (去噪) ↔ Restoration (音频修复)</h3>
+<p>图像噪声主要分两类：椒盐噪声（Salt &amp; Pepper）和高斯噪声（Gaussian）。音频里完全对应。</p>
+<h4 id="a-click-pop">A. 椒盐噪声 ↔ Click &amp; Pop (咔嗒声/爆音)</h4>
+<ul>
+<li><strong>视觉表现</strong>：随机的黑白坏点。</li>
+<li><strong>音频表现</strong>：频谱图上垂直的、极细的亮线。听感是“啪”、“滋”声（如黑胶唱片底噪、数字削波、线路接触不良）。</li>
+<li><strong>处理映射</strong>：<ul>
+<li><strong>视觉</strong>：中值滤波（Median Filter）。取窗口内像素的中位数，极值点（坏点）瞬间消失。</li>
+<li><strong>音频</strong>：频谱上的中值滤波同样有效！它可以抹除那些极窄的垂直线，保留水平的谐波线。</li>
+</ul>
+</li>
+</ul>
+<h4 id="b-hiss-background-noise">B. 高斯/加性噪声 ↔ Hiss / Background Noise (底噪/宽带噪声)</h4>
+<ul>
+<li><strong>视觉表现</strong>：全图覆盖的颗粒感（ISO 开太高）。</li>
+<li><strong>音频表现</strong>：持续的“沙沙”声（空调声、电流声）。频谱图背景上覆盖了一层均匀的雾霾。</li>
+<li><strong>处理映射</strong>：<ul>
+<li><strong>视觉</strong>：非局部均值（Non-local Means）或小波阈值去噪。</li>
+<li><strong>音频</strong>：<strong>谱减法 (Spectral Subtraction)</strong>。<ol>
+<li>找一块“应该是黑色”的区域（纯静音段）。</li>
+<li>计算这块区域的“噪点平均值”（Noise Profile）。</li>
+<li>全局减去这个平均值。</li>
+<li><strong>陷阱</strong>：减多了会出现“音乐噪声”（Musical Noise），听起来像水流动的咕噜声。这就像图像降噪过度变成了“磨皮过度的塑料脸”。</li>
+</ol>
+</li>
+</ul>
+</li>
+</ul>
+<h4 id="c-intermittent-noise">C. 污渍/遮挡 ↔ Intermittent Noise (瞬态干扰)</h4>
+<ul>
+<li><strong>视觉</strong>：照片上有个污点，或者路人甲挡住了风景。</li>
+<li><strong>音频</strong>：突然的警笛声、咳嗽声、狗叫声。</li>
+<li><strong>处理</strong>：这属于 Inpainting（修补）范畴，需要 Masking 后重绘。</li>
+</ul>
+<h3 id="33-deblur-dereverb">3.3 Deblur (去模糊) ↔ Dereverb (去混响)</h3>
+<p>这是一个物理层面的精确对应，都涉及<strong>卷积（Convolution）</strong>。</p>
+<ul>
+<li><strong>视觉模糊</strong>：光点扩散成光斑。$Image = Object \otimes PSF$ (点扩散函数)。</li>
+<li><strong>音频混响</strong>：短促的声音（脉冲）扩散成拖尾。$Audio = Source \otimes RIR$ (房间脉冲响应)。</li>
+</ul>
+<p><strong>怎么修？</strong></p>
+<ul>
+<li><strong>视觉</strong>：Blind Deconvolution（盲反卷积）。试图把光斑收束回光点。</li>
+<li><strong>音频</strong>：<strong>WPE (Weighted Prediction Error)</strong> 或 AI 去混响。<ul>
+<li>在频谱图上，混响表现为<strong>向右侧（未来方向）的涂抹</strong>。</li>
+<li>干净的声音：垂直边缘清晰（音头利落）。</li>
+<li>混响的声音：垂直边缘后面拖着“彗星尾巴”。</li>
+<li><strong>AI 任务</strong>：训练模型识别并切除这些“尾巴”，同时保留音头的冲击力。</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Rule of Thumb</strong>: 去混响类似于“锐化”（Sharpening），但只能在时间轴上锐化（X 轴），且具有方向性（只切除右边的拖影）。过度去混响会导致声音变得干涩、扁平，就像过度锐化的照片边缘会有光晕（Artifacts）。</p>
+</blockquote>
+<h3 id="34-inpainting-error-concealment">3.4 Inpainting (修补) ↔ Error Concealment (丢包隐藏/削波修复)</h3>
+<p><strong>视觉 Inpainting</strong>：移除照片中的多余物体，利用周围纹理补全。
+<strong>音频 Inpainting</strong>：</p>
+<ol>
+<li>
+<p><strong>De-clipper (削波修复)</strong>：</p>
+<ul>
+<li>当录音电平过大，波形被切顶（Clipping）。</li>
+<li>频谱图上表现为：全频段出现类似栅栏的垂直亮条（宽带失真）。</li>
+<li><strong>视觉类比</strong>：照片高光溢出（过曝），一片死白。</li>
+<li><strong>修复</strong>：利用未削波部分的斜率，<strong>画出</strong>原本应该存在的波峰尖端。</li>
+</ul>
+</li>
+<li>
+<p><strong>Packet Loss Concealment (PLC)</strong>：</p>
+<ul>
+<li>网络通话卡顿，丢失了 20ms 的数据。频谱图上出现了一条黑色的垂直空白带。</li>
+<li><strong>修复</strong>：利用左边（过去）和右边（未来，如果有缓冲）的频谱纹理，做“内容感知填充”（Content-Aware Fill）。</li>
+</ul>
+</li>
+</ol>
+<h3 id="35-image-adjustment-mixing-mastering">3.5 Image Adjustment (图像调节) ↔ Mixing / Mastering (混音/母带)</h3>
+<p>这是最有趣的一组对应，DAW（数字音频工作站）其实就是音频版的 Lightroom。</p>
+<p>| 视觉概念 (Lightroom) | 音频概念 (DAW / Mixing) | 操作本质 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">视觉概念 (Lightroom)</th>
+<th style="text-align: left;">音频概念 (DAW / Mixing)</th>
+<th style="text-align: left;">操作本质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Brightness (整体亮度)</strong></td>
+<td style="text-align: left;"><strong>Gain / Volume (增益/音量)</strong></td>
+<td style="text-align: left;">全局乘以一个常数</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Contrast (对比度)</strong></td>
+<td style="text-align: left;"><strong>Dynamics / Compression (动态/压缩)</strong></td>
+<td style="text-align: left;">压暗亮部，提亮暗部 → 让大声变小，小声变大</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Color Balance (色彩平衡)</strong></td>
+<td style="text-align: left;"><strong>EQ (Equalization / 均衡器)</strong></td>
+<td style="text-align: left;">调节 RGB 比例 ↔ 调节低中高频比例</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Saturation (饱和度)</strong></td>
+<td style="text-align: left;"><strong>Exciter / Saturation (激励/饱和度)</strong></td>
+<td style="text-align: left;">增加色彩鲜艳度 ↔ 增加谐波丰富度（失真）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Vignetting (暗角)</strong></td>
+<td style="text-align: left;"><strong>Fade In / Out (淡入淡出)</strong></td>
+<td style="text-align: left;">边缘能量衰减</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Histogram (直方图)</strong></td>
+<td style="text-align: left;"><strong>Frequency Spectrum (频谱分析)</strong></td>
+<td style="text-align: left;">能量分布统计</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Rule of Thumb</strong>: 就像修图时先调曝光（Gain）再调色彩（EQ）一样，音频处理也有其标准链路。理解“压缩器”（Compressor）是音频界的“HDR 算法”——它能把过大的动态范围压缩到可听范围，让细节显现。</p>
+</blockquote>
+<h3 id="36-two-image-separation-source-separation-stem">3.6 Two-image Separation (图层分离) ↔ Source Separation (Stem 分离)</h3>
+<p>这是 AI 音频目前的杀手级应用。</p>
+<ul>
+<li><strong>视觉任务</strong>：抠图（Matting）。把前景人像从背景中抠出来，$I = \alpha F + (1-\alpha) B$。</li>
+<li><strong>音频任务</strong>：人声伴奏分离。$Mix = Vocal + Instrumental$。</li>
+</ul>
+<p><strong>关键在于 Mask (蒙版/Alpha 通道)</strong>：
+在频谱图上，人声的谐波是一组特定的曲线。模型预测一个与频谱图同尺寸的 Mask（0~1）。</p>
+<ul>
+<li><strong>Soft Mask</strong>：边缘羽化。听感自然，但可能有伴奏残留（Bleed）。</li>
+<li><strong>Hard Mask</strong>：二值化。分离干净，但人声会变得断断续续，有“水下气泡音”（Phase Artifacts）。</li>
+</ul>
+<p>这与 Photoshop 中的“魔棒工具”vs“对象选择工具”完全一致。目前的 SOTA 模型（如 HT Demucs, MDX23）就是在做<strong>高精度的语义分割（Semantic Segmentation）</strong>。</p>
+<h3 id="37-vectorization-transcription-midi">3.7 Vectorization (矢量化) ↔ Transcription (转谱/MIDI化)</h3>
+<ul>
+<li><strong>位图 (Bitmap)</strong>：像素阵列。放大失真，难以修改结构。对应 <strong>Waveform/Spectrogram</strong>。</li>
+<li><strong>矢量图 (Vector)</strong>：数学公式描述路径。无限缩放，可随意修改形状。对应 <strong>MIDI / Sheet Music</strong>。</li>
+</ul>
+<p><strong>应用场景</strong>：
+如果你想把一首钢琴曲的大调改成小调：</p>
+<ol>
+<li><strong>位图法（直接修频谱）</strong>：极其困难，需要把每一条谐波线上下移动，还要处理重叠。</li>
+<li><strong>矢量法（转谱）</strong>：先用 AI 识别出音符（AMT, Automatic Music Transcription），得到 MIDI。在 MIDI 上一键把 E 移到 Eb。再用钢琴音源重新渲染（合成）。</li>
+</ol>
+<p>这对应视觉里的 <strong>Image-to-SVG</strong>。虽然会丢失原始录音的微小质感（就像 SVG 丢失照片噪点），但获得了极致的<strong>可编辑性</strong>。</p>
+<hr />
+<h2 id="3">3. 本章小结</h2>
+<ol>
+<li><strong>频谱图是桥梁</strong>：一旦进入时频域，音频处理就变成了“处理一张有特定物理约束的灰度/热力图”。</li>
+<li><strong>X 轴与 Y 轴不对称</strong>：图像旋转 90 度还是图像，频谱图旋转 90 度就没有任何物理意义了。图像处理算法迁移时必须考虑这种<strong>各向异性</strong>。</li>
+<li><strong>能量守恒</strong>：视觉里的亮度对应音频的响度。视觉里的对比度对应音频的动态范围。</li>
+<li><strong>混响即模糊</strong>：去混响本质上是时间轴上的去模糊（反卷积）。</li>
+<li><strong>Mask 是核心</strong>：降噪、分离、修补，本质上都是在计算“哪块像素该保留，哪块该丢弃”。</li>
+</ol>
+<hr />
+<h2 id="4">4. 练习题</h2>
+<h3 id="_1">基础题 (熟悉材料)</h3>
+<p><strong>Q1. 对应连线</strong>
+请将下列音频效果器与图像处理操作进行连线：</p>
+<ol>
+<li>Equalizer (EQ)          A. Contrast / HDR</li>
+<li>Compressor              B. Blur / Glow</li>
+<li>Reverb                  C. Color Balance / Curves</li>
+<li>Distortion/Saturation   D. Increasing Saturation / Vibrance</li>
+</ol>
+<details>
+<summary>点击查看提示</summary>
+<p>提示：EQ 改变频率平衡（颜色）；Compressor 改变动态范围（明暗对比）；Reverb 增加空间拖尾（模糊）；Distortion 增加谐波（色彩浓度）。</p>
+</details>
+<details>
+<summary>点击查看答案</summary>
+<p>1-C, 2-A, 3-B, 4-D</p>
+</details>
+<p><strong>Q2. 频谱修图</strong>
+如果你的录音里有一声尖锐的哨声（单一频率持续），在频谱图上看起来像什么？你应该用什么视觉工具（类比）来去除它？</p>
+<details>
+<summary>点击查看提示</summary>
+<p>提示：单一频率意味着 Y 轴固定，持续意味着 X 轴贯穿。</p>
+</details>
+<details>
+<summary>点击查看答案</summary>
+<p>看起来像：一条明亮的水平直线。
+工具：Photoshop 里的“污点修复画笔”或“内容识别填充”。在频谱上，就是选中这条线，用上下的背景噪声来填补它。</p>
+</details>
+<p><strong>Q3. 动态范围</strong>
+在图像中，如果通过调节色阶（Levels）把暗部切掉（设为纯黑），画面会变得反差很大且丢失暗部细节。这对应音频中的什么处理？</p>
+<details>
+<summary>点击查看提示</summary>
+<p>提示：低于某个音量的声音直接变成静音。</p>
+</details>
+<details>
+<summary>点击查看答案</summary>
+<p>对应：Noise Gate（噪声门）。低于阈值的信号被“切断”。</p>
+</details>
+<h3 id="_2">挑战题 (开放性思考)</h3>
+<p><strong>Q4. 局部一致性 vs 全局一致性</strong>
+图像 Inpainting（如补全一张人脸的半边）需要极强的语义理解。音频的 Inpainting（如补全丢失的 1 秒钟音乐）不仅需要语义理解，还需要一个图像通常不具备的强约束。这个约束是什么？</p>
+<details>
+<summary>点击查看提示</summary>
+<p>提示：你可以把图片里的花瓶左右移动几像素，没人发现。但如果你把音乐里的鼓点移动几毫秒？</p>
+</details>
+<details>
+<summary>点击查看答案</summary>
+<p>约束：<strong>节拍网格 (Beat/Grid)</strong> 和 <strong>相位连续性</strong>。
+音频必须严格卡在 BPM（速度）的网格上。如果补全的内容“抢拍”或“拖拍”，听感是灾难性的。此外，波形的相位必须在断点处完美衔接，否则会有“咔嗒”声。</p>
+</details>
+<p><strong>Q5. "Uncrop" (Outpainting) 的维度差异</strong>
+现在的 AI（如 DALL-E）可以向图像四周无限扩展（Uncrop）。如果我们要对一段音频做 Uncrop，通常指这两种情况：
+A. 频率轴上的 Uncrop
+B. 时间轴上的 Uncrop
+请分别解释它们对应什么音频任务，以及哪个更难？</p>
+<details>
+<summary>点击查看提示</summary>
+<p>提示：回顾 3.1 和 3.4 节。</p>
+</details>
+<details>
+<summary>点击查看答案</summary>
+<p>A. 频率轴 Uncrop = <strong>BWE / 超分</strong>。恢复高频/低频。相对容易，因为有谐波先验。
+B. 时间轴 Uncrop = <strong>Music Continuation / 续写</strong>。预测未来。很难，因为需要创作新的旋律和结构，且存在多模态不确定性。</p>
+</details>
+<p><strong>Q6. 风格迁移的本质</strong>
+为什么我们不能直接把“梵高星空”的纹理风格迁移到“贝多芬月光奏鸣曲”的频谱上？如果强行做 Gram Matrix 匹配会发生什么？</p>
+<details>
+<summary>点击查看提示</summary>
+<p>提示：图像纹理是空间无序的，频谱纹理代表什么？</p>
+</details>
+<details>
+<summary>点击查看答案</summary>
+<p>图像的“笔触”在频谱图上可能对应的是“极短的噪声爆发”或“特定的谐波抖动”。强行迁移会导致频谱结构被打乱，谐波关系被破坏。结果听起来像是一堆毫无意义的、带有金属质感的噪声，完全失去了音乐性。音频的风格迁移必须在<strong>音色（Timbre）</strong>层面进行，而不是频谱像素层面。</p>
+</details>
+<hr />
+<h2 id="5-gotchas">5. 常见陷阱与错误 (Gotchas)</h2>
+<ol>
+<li>
+<p><strong>STFT 参数也是一种“分辨率”</strong></p>
+<ul>
+<li><strong>误区</strong>：以为只有一种频谱图。</li>
+<li><strong>真相</strong>：Window Size（窗长）决定了像素的形状。窗长长 = 频率分辨率高（横向条纹清晰，适合看音高），但时间模糊（纵向拖影）。窗长短 = 时间分辨率高（纵向线条清晰，适合看鼓点），但频率模糊。</li>
+<li><strong>调试</strong>：如果你在修鼓点（瞬态），请用短窗（如 512/1024）；如果你在修人声走调，请用长窗（如 2048/4096）。</li>
+</ul>
+</li>
+<li>
+<p><strong>线性频率轴的误导</strong></p>
+<ul>
+<li><strong>误区</strong>：直接在 Linear Spectrogram 上做卷积。</li>
+<li><strong>真相</strong>：人耳对低频非常敏感，对高频不敏感。线性轴上，0-1000Hz 只占很小一条，而 10k-20kHz 占了一半画面（但这部分很多时候只有噪声）。</li>
+<li><strong>建议</strong>：始终在 <strong>Mel Spectrogram</strong> 或 <strong>Log-frequency Spectrogram</strong> 上思考视觉对应关系，这更符合人耳听感，也更像“物体在空间中的分布”。</li>
+</ul>
+</li>
+<li>
+<p><strong>相位不可见</strong></p>
+<ul>
+<li><strong>误区</strong>：在频谱图上用 Photoshop 里的“液化”工具推拉人声，觉得能改变唱法。</li>
+<li><strong>真相</strong>：当你推拉像素时，你并没有推拉相位。用 Griffin-Lim 算法重建时，相位估计会出错，导致声音有奇怪的混响感或金属音。</li>
+<li><strong>建议</strong>：对于大幅度的几何变换（推拉、扭曲），必须使用专门的 Neural Vocoder 或可微 DSP 方法，而不是简单的频谱逆变换。</li>
+</ul>
+</li>
+</ol>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter2.html" class="nav-link prev">← Chapter 2：跨模态对应关系——把视觉任务映射到音频任务的统一坐标系</a><a href="chapter4.html" class="nav-link next">Chapter 4：生成式视觉模型在频谱上的用法：Diffusion / GAN / VAE / AR →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

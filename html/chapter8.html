@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>Chapter 8：RAG 与 Tool-call Agent：把 DAW 当 Photoshop，把工具链变成“可编排的动作”</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">把音频变成视觉：从频谱图到“可编辑的声音”——教程目录（index.md）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 1：从音频到图像：频谱图 / 梅尔谱的“表示论”与可逆性</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 2：跨模态对应关系——把视觉任务映射到音频任务的统一坐标系</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 3：传统视觉处理任务 → 传统音频处理任务（可落地算法映射）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 4：生成式视觉模型在频谱上的用法：Diffusion / GAN / VAE / AR</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 5：Vision-LLM / 多模态模型：把频谱图当图片做理解与推理</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 6：Few-shot Prompt Engineering：从“示例”获得可控音频编辑能力</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 7：可控编辑范式：Mask、对齐与局部重写 (Inpainting & Editing)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 8：RAG 与 Tool-call Agent：把 DAW 当 Photoshop，把工具链变成“可编排的动作”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 9: 预训练与对齐：图文混 Pretrain 给音频 Pretrain 的启发</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 10：评估与指标：把图像指标迁移到音频要注意什么</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 11：工程落地：从 Demo 到产品（实时、隐私、交互、可复现）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 12: 案例库与练习：把对应关系变成手感</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Appendix A：频谱图与梅尔谱“配方手册” (Chapter 13)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Appendix B：Prompt 模板库与工程指南 (Zero-shot / Few-shot / Tool-call)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Appendix C：工具清单与工作流积木 (Tool Checklist & Workflow Blocks)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Appendix D：术语表与常见伪影速查 (Glossary & Artifacts Cheat Sheet)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="chapter-8rag-tool-call-agent-daw-photoshop">Chapter 8：RAG 与 Tool-call Agent：把 DAW 当 Photoshop，把工具链变成“可编排的动作”</h1>
+<h2 id="1">1. 开篇：从“黑盒生成”到“白盒编辑”</h2>
+<p>在前面的章节中，我们学会了如何把音频看作频谱图进行生成。然而，在专业的音频工程（Audio Engineering）领域，<strong>生成（Generation）</strong> 往往只占工作的 10%，剩下的 90% 是 <strong>编辑与混音（Editing &amp; Mixing）</strong>。</p>
+<p>如果不引入工具调用（Tool-use），让 LLM 直接生成频谱图或波形来完成“混音”或“降噪”任务，就像是让 Midjourney 直接输出一张“经过修图后的照片”，而不是在 Photoshop 中建立一个可调节的图层。</p>
+<p><strong>本章核心理念：</strong>
+我们将构建一个 <strong>Audio Agent</strong>，它不直接“画”出声音，而是扮演一个<strong>制作人（Producer）</strong> 的角色。它坐在调音台前，手握无数插件（Tools），通过 <strong>RAG</strong> 翻阅“混音秘籍”，并像人类工程师一样拥有“听-诊-治-验”的反馈回路。</p>
+<p><strong>本章学习目标：</strong></p>
+<ol>
+<li><strong>架构设计</strong>：掌握 Audio Agent 的核心架构，特别是“分轨（Stems）并发处理”模式。</li>
+<li><strong>RAG 策略</strong>：学会构建“信号处理配方（Recipes）”和“风格参考（Assets）”的向量检索库。</li>
+<li><strong>Prompt 工程</strong>：如何将人类感性的听觉形容词（“温暖”、“空气感”）翻译成 Agent 可执行的物理参数（“250Hz +3dB”、“12kHz High Shelf”）。</li>
+<li><strong>反馈闭环</strong>：构建基于音频指标（Metric-based）的自我修正机制。</li>
+</ol>
+<hr />
+<h2 id="2">2. 为什么音频更需要工具调用（深度解析）</h2>
+<p>在音频领域，<strong>可逆性（Reversibility）</strong> 和 <strong>相位一致性（Phase Coherence）</strong> 是最高法则。</p>
+<h3 id="21-e2e">2.1 端到端模型（E2E）的致命弱点</h3>
+<ul>
+<li><strong>相位破坏</strong>：Diffusion 生成的频谱图在转回波形时（Vocoder），往往会丢失原始录音的微小相位关系，导致立体声场塌陷或产生金属音（Metallic Artifacts）。</li>
+<li><strong>不可解释性</strong>：如果客户说“人声太亮了”，E2E 模型只能重新生成一次，你无法精确控制“只把 3kHz 衰减 2dB”。</li>
+<li><strong>计算昂贵</strong>：为了去一个底噪而运行 50 步 Diffusion 采样，在工程上是极度浪费的。</li>
+</ul>
+<h3 id="22-agent-dsp">2.2 工具调用（Agent + DSP）的绝对优势</h3>
+<ul>
+<li><strong>无损画质</strong>：Agent 调用 EQ 或压缩器，是在原始高采样率音频上进行数学运算，<strong>完全保留</strong>未被修改频段的细节。</li>
+<li><strong>参数解耦</strong>：所有的操作都是参数化的（Frequency, Q, Ratio, Threshold）。这使得工作流可以被存储、修改、甚至迁移到不同的 DAW 中。</li>
+<li><strong>音频版“非破坏性编辑”</strong>：Agent 的输出不是一个新的音频文件，而是一个 <code>EDL (Edit Decision List)</code> 或 <code>Graph</code>，比如 <code>[Load Audio] -&gt; [Cut 0:05-0:10] -&gt; [Apply EQ] -&gt; [Render]</code>。</li>
+</ul>
+<hr />
+<h2 id="3-agent">3. 音频工具生态图谱：Agent 的“感知”与“行动”</h2>
+<p>一个强大的 Agent 需要两类工具：<strong>传感器（Sensors）</strong> 用来“听”，<strong>执行器（Effectors）</strong> 用来“做”。</p>
+<h3 id="31-agent">3.1 传感器：Agent 的“耳朵”</h3>
+<p>在视觉 Agent 中，我们有 CLIP 或 VQA 模型。在音频 Agent 中，我们需要提取特征让 LLM 理解当前的声音状态。</p>
+<p>| 工具名称 | 功能描述 | 视觉类比 | 输出示例 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">工具名称</th>
+<th style="text-align: left;">功能描述</th>
+<th style="text-align: left;">视觉类比</th>
+<th style="text-align: left;">输出示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Spectral Analyzer</strong></td>
+<td style="text-align: left;">分析频率分布</td>
+<td style="text-align: left;">直方图 (Histogram)</td>
+<td style="text-align: left;"><code>{"low_energy": -10dB, "high_energy": -40dB}</code> (说明声音发闷)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Loudness Meter</strong></td>
+<td style="text-align: left;">测量响度 (LUFS/RMS)</td>
+<td style="text-align: left;">亮度计</td>
+<td style="text-align: left;"><code>-24 LUFS</code> (说明声音太小)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SNR Estimator</strong></td>
+<td style="text-align: left;">估算信噪比</td>
+<td style="text-align: left;">图像噪点分析</td>
+<td style="text-align: left;"><code>12dB</code> (说明背景很吵)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Beat/Tempo Tracker</strong></td>
+<td style="text-align: left;">提取 BPM 和网格</td>
+<td style="text-align: left;">边缘检测/网格提取</td>
+<td style="text-align: left;"><code>120 BPM, Grid_Offset: 0.05s</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ASR + Diarization</strong></td>
+<td style="text-align: left;">语音转写与说话人区分</td>
+<td style="text-align: left;">OCR + 目标检测</td>
+<td style="text-align: left;"><code>[{"spk": "A", "text": "Hello", "start": 0.5}]</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-agent">3.2 执行器：Agent 的“双手”</h3>
+<p>除了基础的剪切拼接，我们需要将专业的 DSP（数字信号处理）插件工具化。</p>
+<ol>
+<li>
+<p><strong>修复类 (Restoration)</strong> - <em>对应的视觉操作：修复画笔、去噪</em></p>
+<ul>
+<li><code>De-noise</code>: 频谱减法，去除持续性噪音。</li>
+<li><code>De-reverb</code>: 去除房间混响，让声音变干。</li>
+<li><code>De-click/De-pop</code>: 修复瞬态爆音（如喷麦、黑胶爆豆声）。</li>
+</ul>
+</li>
+<li>
+<p><strong>塑形类 (Shaping)</strong> - <em>对应的视觉操作：色彩平衡、曲线、对比度</em></p>
+<ul>
+<li><code>Parametric EQ</code>: 核心工具。控制明暗（高频/低频）和音色。</li>
+<li><code>Compressor</code>: 核心工具。控制动态范围（把小声提上来，把大声压下去），增加“质感”。</li>
+<li><code>Gate</code>: 噪音门。低于阈值的声音直接切除（类似视觉的抠图阈值）。</li>
+</ul>
+</li>
+<li>
+<p><strong>空间与创意类 (Spatial &amp; Creative)</strong> - <em>对应的视觉操作：滤镜、模糊、图层样式</em></p>
+<ul>
+<li><code>Reverb</code>: 增加空间感。</li>
+<li><code>Delay</code>: 回声。</li>
+<li><code>Stereo Imager</code>: 调整立体声宽度。</li>
+</ul>
+</li>
+<li>
+<p><strong>AI 专用类 (Neural Ops)</strong> - <em>对应的视觉操作：语义分割、Inpainting</em></p>
+<ul>
+<li><code>Stem Separation</code>: 分离人声/伴奏/鼓/贝斯。<strong>这是 Agent 处理复杂混音的前置步骤。</strong></li>
+<li><code>Voice Conversion</code>: 变声。</li>
+<li><code>Generative Inpainting</code>: 填补缺失片段。</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="4-rag">4. RAG 在音频系统中的高级应用</h2>
+<p>普通的 RAG 检索文本，Audio RAG 检索 <strong>“声音的元数据”</strong> 和 <strong>“处理链路”</strong>。</p>
+<h3 id="41-arecipe">4.1 检索策略 A：基于语义的“配方（Recipe）”检索</h3>
+<p>用户经常使用抽象词汇：“把这个声音变得像 <strong>老式收音机</strong>” 或 “要一种 <strong>赛博朋克</strong> 的感觉”。
+LLM 不一定知道“赛博朋克”对应的 DSP 参数，我们需要一个向量库：</p>
+<ul>
+<li><strong>Key (Embedding)</strong>: "Old radio, lo-fi, 1950s broadcast, telephone effect"</li>
+<li><strong>Value (JSON Recipe)</strong>:</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">&quot;tool&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;EQ&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;params&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;high_pass&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;low_pass&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3000</span><span class="p">}},</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">&quot;tool&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Distortion&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;params&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;drive&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.4</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tape&quot;</span><span class="p">}},</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">&quot;tool&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Mono&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;params&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;active&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">}}</span>
+<span class="p">]</span>
+</code></pre></div>
+
+<h3 id="42-breference">4.2 检索策略 B：基于音频特征的“参考（Reference）”检索</h3>
+<p>用户上传一段音频：“我想让我的声音听起来像<strong>这段录音</strong>”。</p>
+<ul>
+<li><strong>Query</strong>: 用户音频的 Embedding (CLAP / Audio2Vec)</li>
+<li><strong>Retrieval</strong>: 在库中寻找声学特征最接近的参考音频。</li>
+<li><strong>Action</strong>: 提取参考音频的 <code>Impulse Response (IR)</code> 或 <code>EQ Curve</code>，并应用到用户音频上（这就是著名的 <strong>EQ Match</strong> 技术，现在可以通过 RAG 实现自动化）。</li>
+</ul>
+<h3 id="43-cfew-shot">4.3 检索策略 C：Few-shot 修复案例库</h3>
+<p>针对棘手的修复问题（如复杂的风噪），单纯的 prompt 很难描述。</p>
+<ul>
+<li><strong>RAG 内容</strong>: 存储成对的 <code>(Input_Spec_Snapshot, Action_Sequence)</code>。</li>
+<li><strong>用法</strong>: 当 Agent 检测到类似的低频湍流噪声特征时，RAG 检索出历史成功的修复参数：“上次遇到这种风噪，我们用了 80Hz 24dB/Oct 的高通滤波，外加多段压缩。”</li>
+</ul>
+<hr />
+<h2 id="5-agent">5. Agent 编排模式：从线性到并行</h2>
+<p>音频处理往往是非线性的。为了像人类工程师一样工作，我们需要更高级的编排。</p>
+<h3 id="51-map-reduce-stems-workflow">5.1 模式一：分轨并发处理 (Map-Reduce / Stems Workflow)</h3>
+<p>这是音频处理最独特的地方。处理一首完整的歌，必须先拆解，再分别处理，最后合并。</p>
+<div class="codehilite"><pre><span></span><code><span class="n">graph</span><span class="w"> </span><span class="n">TD</span>
+<span class="w">    </span><span class="n">A</span><span class="p">[</span><span class="n">Input</span><span class="w"> </span><span class="n">Mix</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">B</span><span class="p">(</span><span class="n">Tool</span><span class="o">:</span><span class="w"> </span><span class="n">Demucs</span><span class="w"> </span><span class="n">Separation</span><span class="p">)</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">C1</span><span class="p">[</span><span class="n">Vocal</span><span class="w"> </span><span class="n">Stem</span><span class="p">]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">C2</span><span class="p">[</span><span class="n">Drums</span><span class="w"> </span><span class="n">Stem</span><span class="p">]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">C3</span><span class="p">[</span><span class="n">Bass</span><span class="w"> </span><span class="n">Stem</span><span class="p">]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">C4</span><span class="p">[</span><span class="n">Other</span><span class="w"> </span><span class="n">Stem</span><span class="p">]</span>
+
+<span class="w">    </span><span class="n">subgraph</span><span class="w"> </span><span class="n">Vocal</span><span class="w"> </span><span class="n">Agent</span>
+<span class="w">    </span><span class="n">C1</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">D1</span><span class="p">[</span><span class="n">De</span><span class="o">-</span><span class="n">esser</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">E1</span><span class="p">[</span><span class="n">Compressor</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">F1</span><span class="p">[</span><span class="n">EQ</span><span class="w"> </span><span class="n">Air</span><span class="w"> </span><span class="n">Boost</span><span class="p">]</span>
+<span class="w">    </span><span class="n">end</span>
+
+<span class="w">    </span><span class="n">subgraph</span><span class="w"> </span><span class="n">Drums</span><span class="w"> </span><span class="n">Agent</span>
+<span class="w">    </span><span class="n">C2</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">D2</span><span class="p">[</span><span class="n">Transient</span><span class="w"> </span><span class="n">Shaper</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">E2</span><span class="p">[</span><span class="n">Parallel</span><span class="w"> </span><span class="n">Comp</span><span class="p">]</span>
+<span class="w">    </span><span class="n">end</span>
+
+<span class="w">    </span><span class="n">F1</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">G</span><span class="p">(</span><span class="n">Mixer</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Summing</span><span class="p">)</span>
+<span class="w">    </span><span class="n">E2</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">G</span>
+<span class="w">    </span><span class="n">C3</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">G</span>
+<span class="w">    </span><span class="n">C4</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">G</span>
+<span class="w">    </span><span class="n">G</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">H</span><span class="p">[</span><span class="n">Master</span><span class="w"> </span><span class="n">Limiter</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">I</span><span class="p">[</span><span class="n">Output</span><span class="p">]</span>
+</code></pre></div>
+
+<ul>
+<li><strong>视觉类比</strong>: 就像 PS 里把前景、背景、人物分层，分别调色，最后合并。</li>
+</ul>
+<h3 id="52-react-the-golden-ear-loop">5.2 模式二：ReAct 听觉反馈闭环 (The "Golden Ear" Loop)</h3>
+<p>Agent 不应盲目自信。它需要“做完听一下”。</p>
+<ol>
+<li><strong>Observation (听)</strong>: 运行 <code>LoudnessMeter</code>，发现响度 -24 LUFS（太小）。</li>
+<li><strong>Thought (想)</strong>: "目标是 -14 LUFS，我需要增加 10dB 增益，但要注意不要削波（Clip）。"</li>
+<li><strong>Action (做)</strong>: <code>Tools.Gain(db=10)</code>。</li>
+<li><strong>Observation (再听)</strong>: 运行 <code>PeakMeter</code>，发现峰值达到 +2dB（削波了！）。</li>
+<li><strong>Correction (修正)</strong>: "增益太多导致失真。我需要回滚，改用限制器（Limiter）或者分两步增益。"</li>
+<li><strong>Action (修正做)</strong>: <code>Tools.Undo()</code>, <code>Tools.Limiter(threshold=-1.0, gain=10)</code>。</li>
+</ol>
+<hr />
+<h2 id="6-prompt-engineering">6. Prompt Engineering：将“形容词”映射为“参数”</h2>
+<p>这是 Few-shot 最能发挥作用的地方。我们需要教 LLM 音频工程的“行话”。</p>
+<h3 id="61-system-prompt">6.1 系统提示词 (System Prompt) 模板</h3>
+<div class="codehilite"><pre><span></span><code>You are an expert Audio Engineer Agent.
+Your goal is to process the input audio based on the user&#39;s request using the available tools.
+
+<span class="gs">**RULES OF PHYSICS &amp; DSP:**</span>
+
+<span class="k">1.</span> &quot;Warmth&quot; (温暖) usually means boosting Low-Mids (200Hz-500Hz).
+<span class="k">2.</span> &quot;Brightness/Air&quot; (明亮/空气感) means boosting Highs (&gt;8kHz).
+<span class="k">3.</span> &quot;Punchy&quot; (有力) means slow attack, fast release on a Compressor.
+<span class="k">4.</span> &quot;Distance&quot; (距离感) implies cutting Highs and adding Wet Reverb.
+<span class="k">5.</span> NEVER allow the signal to peak above 0dBFS.
+
+<span class="gs">**OUTPUT FORMAT:**</span>
+Return a JSON sequence of actions.
+</code></pre></div>
+
+<h3 id="62-few-shot">6.2 文本到参数的 Few-shot 映射</h3>
+<p><strong>User</strong>: "这人声听起来像是闷在盒子里的。"
+<strong>Assistant (Few-shot)</strong>:</p>
+<ul>
+<li><em>Diagnosis</em>: "Boxy" frequencies usually resonate around 400Hz - 600Hz.</li>
+<li><em>Plan</em>: Use EQ to cut muddy frequencies.</li>
+<li><em>Action</em>: <code>[{"tool": "EQ", "type": "bell", "freq": 500, "gain": -3.0, "Q": 2.0}]</code></li>
+</ul>
+<p><strong>User</strong>: "让声音更近一点，贴耳一点。"
+<strong>Assistant (Few-shot)</strong>:</p>
+<ul>
+<li><em>Diagnosis</em>: Proximity requires less reverb and controlled dynamics.</li>
+<li><em>Plan</em>: Use Compressor to flatten dynamics and bring up details.</li>
+<li><em>Action</em>: <code>[{"tool": "Compressor", "threshold": -20, "ratio": 4.0, "attack": 5, "release": 50}]</code></li>
+</ul>
+<hr />
+<h2 id="7-agent">7. 案例分析：构建“播客一键精修” Agent</h2>
+<p>假设我们要构建一个全自动处理播客录音的 Agent。</p>
+<h3 id="71">7.1 工作流定义</h3>
+<ol>
+<li><strong>清理 (Cleanup)</strong>: 去除底噪、去除口水声、去除超低频（&lt;80Hz）。</li>
+<li><strong>一致性 (Consistency)</strong>: 两个说话人音量要平衡。</li>
+<li><strong>美化 (Polishing)</strong>: 增加人声磁性，压住尖锐齿音。</li>
+<li><strong>母带 (Mastering)</strong>: 响度统一到 -16 LUFS。</li>
+</ol>
+<h3 id="72-execution-trace">7.2 执行轨迹 (Execution Trace)</h3>
+<blockquote>
+<p><strong>Step 1: 全局分析</strong>
+Agent 调用 <code>Diarization</code> 和 <code>SpectrumAnalyzer</code>。
+<em>发现</em>: Speaker A 音量正常但有电流噪；Speaker B 音量太小且高频刺耳。</p>
+<p><strong>Step 2: 针对性修复 (Stems Pattern)</strong></p>
+<ul>
+<li>对 Track A: 调用 <code>De-noise(profile='hum')</code>。</li>
+<li>对 Track B: 调用 <code>Gain(db=+6)</code> 然后 <code>De-esser(freq=6000Hz)</code>。</li>
+</ul>
+<p><strong>Step 3: 混合与胶合 (Mixing)</strong>
+将 A 和 B 混合。调用 <code>Compressor(glue_mode=true)</code> 让两轨声音融合。</p>
+<p><strong>Step 4: 最终检查 (Mastering Loop)</strong>
+Agent 测量 LUFS 为 -18。
+决定调用 <code>Limiter(target=-16LUFS)</code>。
+再次测量 LUFS 为 -16.1。<strong>任务完成</strong>。</p>
+</blockquote>
+<hr />
+<h2 id="8">8. 本章小结</h2>
+<ol>
+<li><strong>Agent 是指挥家</strong>：它不生产声音，它指挥工具。这解决了生成式音频目前最大的“可控性”难题。</li>
+<li><strong>分层思维</strong>：遇到复杂音频，先分离（Demucs/Spleeter），再处理，再合并。这是音频 Agent 的标准范式。</li>
+<li><strong>知识库的质变</strong>：RAG 不再只是问答，而是检索“DSP 参数预设”和“风格特征向量”。</li>
+<li><strong>闭环至关重要</strong>：没有“听觉反馈（Observation）”的 Agent 只是一个随机的脚本运行器。必须引入测量工具。</li>
+</ol>
+<hr />
+<h2 id="9">9. 练习题</h2>
+<h3 id="_1">基础题</h3>
+<ol>
+<li><strong>工具选择</strong>：用户抱怨录音中有持续的“嗡嗡”声（像冰箱运行的声音）。你应该让 Agent 调用什么工具？<ul>
+<li><em>Hint</em>: 这种噪声在频谱上通常表现为固定的横线或低频隆起。</li>
+</ul>
+</li>
+<li><strong>参数映射</strong>：用户指令是“让声音更有电话里的感觉”。请写出对应的 EQ（均衡器）大致设置。<ul>
+<li><em>Hint</em>: 电话的频响范围很窄，通常是 300Hz 到 3400Hz。</li>
+</ul>
+</li>
+<li><strong>流程排序</strong>：在处理人声时，<code>Compressor</code>（压缩器）和 <code>De-noise</code>（降噪器）谁应该放在前面？为什么？<ul>
+<li><em>Hint</em>: 压缩器会提升安静部分的音量（Make-up Gain）。</li>
+</ul>
+</li>
+</ol>
+<h3 id="_2">挑战题</h3>
+<ol start="4">
+<li>
+<p><strong>Prompt 设计</strong>：设计一个 System Prompt，能够让 LLM 理解并执行“Sidechain Compression（侧链压缩）”的概念。</p>
+<ul>
+<li><em>背景</em>: 侧链压缩是指“当鼓声响起时，贝斯声自动变小”。</li>
+<li><em>要求</em>: Prompt 需要引导 Agent 识别出“谁是触发源（Source）”、“谁是受控方（Target）”，并调用正确的工具路由。</li>
+</ul>
+</li>
+<li>
+<p><strong>RAG 架构</strong>：设计一个“模仿明星音色”的 RAG 系统。不仅仅是 Voice Conversion，还要模仿其“后期处理风格”（比如某位歌手总是喜欢很多混响，或者非常干的声音）。描述你的向量库应该存什么，以及检索后如何应用。</p>
+</li>
+</ol>
+<details>
+<summary>点击展开答案提示</summary>
+<p><strong>基础题答案：</strong></p>
+<ol>
+<li><strong>De-noise (Spectral Subtraction)</strong> 或 <strong>High-pass Filter</strong> (如果是纯低频)。不建议用 Gate，因为嗡嗡声是持续的。</li>
+<li><strong>High-pass (低切)</strong> at 300Hz, <strong>Low-pass (高切)</strong> at 3.4kHz, 可能会加一点 <strong>Distortion (失真)</strong> 模拟信号劣质感。</li>
+<li><strong>De-noise 应该在 Compressor 之前</strong>。因为 Compressor 会把小信号（包括底噪）提上来，如果在压缩之后降噪，底噪会变得忽大忽小（呼吸效应），更难去除。</li>
+</ol>
+<p><strong>挑战题思路：</strong></p>
+<ol start="4">
+<li><em>Prompt 思路</em>: "When user asks for 'ducking', 'pumping', or 'space for drums', identify the <strong>Trigger Track</strong> (usually Drums/Kick) and the <strong>Target Track</strong> (usually Bass/Synth). Use the <code>Sidechain</code> tool: <code>Sidechain(source=Drums, destination=Bass, threshold=-20dB)</code>."</li>
+<li><em>RAG 思路</em>: 向量库不仅存音色的 Embedding，还要存 <strong>"Reverb/Dry-Wet Ratio"</strong>, <strong>"EQ Balance"</strong> 等统计特征。检索时，Retrieval 1 拿到音色模型做 VC，Retrieval 2 拿到混响参数（比如 IR 脉冲）做 DSP 后期渲染。</li>
+</ol>
+</details>
+<hr />
+<h2 id="10-gotchas">10. 常见陷阱与错误 (Gotchas)</h2>
+<h3 id="101-context-explosion">10.1 延迟与上下文爆炸 (Context Explosion)</h3>
+<ul>
+<li><strong>问题</strong>: 试图把整个长音频的详细频谱数据塞进 LLM 的 Context Window。</li>
+<li><strong>解决</strong>: 只给 LLM 喂“统计摘要”（如平均频谱、峰值、BPM）或“关键帧截图”。Agent 只需要知道“这里有噪音”，不需要看到每一帧噪音。</li>
+</ul>
+<h3 id="102-over-processing">10.2 过度处理 (Over-processing)</h3>
+<ul>
+<li><strong>问题</strong>: Agent 叠加了太多的插件，导致相位混乱或产生数字失真。</li>
+<li><strong>Rule of Thumb</strong>: 设定 <code>MAX_TOOLS_PER_CHAIN = 3</code>。如果 3 个工具解决不了问题，通常是策略错了，而不是工具不够多。</li>
+</ul>
+<h3 id="103-sample-rate-mismatch">10.3 忽略音频格式 (Sample Rate Mismatch)</h3>
+<ul>
+<li><strong>问题</strong>: 模型输出 24kHz 的频谱，但工具链在处理 44.1kHz 的工程。</li>
+<li><strong>解决</strong>: Agent 的第一步和最后一步必须是 <code>Resample</code> 和 <code>FormatCheck</code>。</li>
+</ul>
+<h3 id="104-lookahead">10.4 "Lookahead" 问题</h3>
+<ul>
+<li><strong>问题</strong>: 实时流式处理中，Agent 还没听到爆音就已经发生了。</li>
+<li><strong>解决</strong>: 音频 Agent 通常需要 buffer（缓冲区），比如 0.5秒到 1秒的 Lookahead，以便有时间分析并决定是否开启 Limiter。</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter7.html" class="nav-link prev">← Chapter 7：可控编辑范式：Mask、对齐与局部重写 (Inpainting & Editing)</a><a href="chapter9.html" class="nav-link next">Chapter 9: 预训练与对齐：图文混 Pretrain 给音频 Pretrain 的启发 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>
